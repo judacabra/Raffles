@@ -11,7 +11,6 @@ import { UserService } from '../user/user.service';
 import { CompanyService } from '../company/company.service';
 
 import { SignInDto } from './dto/signin.dto';
-import { SignUpDto } from './dto/signup.dto';
 import { FirstLoginDto } from './dto/first-login.dto';
 
 import { User } from '../user/entities/user.entity';
@@ -96,29 +95,4 @@ export class AuthService {
 
     return { token, userResponse };
   };
-
-  // async signUp(signUpDto: SignUpDto) {
-  //   const existingUser = await this.userService.findByEmail(signUpDto.email);
-
-  //   if (existingUser) {
-  //     throw new ConflictException('user_alreadey_exist');
-  //   }
-
-  //   const hashedPassword = await bcrypt.hash(signUpDto.password, 10);
-
-  //   const createUserDto: any = {
-  //     username: `${signUpDto.firstName} ${signUpDto.lastName}`,
-  //     password:  hashedPassword,
-  //     email: signUpDto.email,
-  //     isActive: true,
-  //   };
-
-  //   try {
-  //     const user: User = await this.userService.create(createUserDto);
-
-  //     return { message: 'user_saved_successfully', user };
-  //   } catch (err: any) {
-  //     throw new UnauthorizedException("failed_to_save_user");
-  //   }
-  // };
 }

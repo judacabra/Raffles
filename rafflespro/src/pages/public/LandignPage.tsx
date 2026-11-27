@@ -152,7 +152,7 @@ const Logo = ({ compact = false }: { compact?: boolean }) => {
   );
 }
 
-const LandingPage = () => {
+const LandingPage = (company: any) => {
   const lang: Language = useAppSelector((s) => s.ui.language);
 
   const [openFaq, setOpenFaq] = useState<number>(0);
@@ -161,7 +161,7 @@ const LandingPage = () => {
   const [companies, setCompanies] = useState<CompanyRow[]>([]);
   const [companiesFounded, setCompaniesFounded] = useState<boolean>(false);
 
-  const filteredCompanies: any[] = companies.filter((c: any) => c.id !== 200);
+  const filteredCompanies: CompanyRow[] = companies.filter((c: any) => c.id !== 200);
 
   const icons: any = {
     success: "✓",

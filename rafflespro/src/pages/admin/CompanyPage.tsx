@@ -4,8 +4,8 @@ import { useAppSelector, useAppDispatch } from "../../store/hooks";
 import { addToast, Language } from "../../store/slices/uiSlice";
 import { tr } from "../../i18n/translations";
 
-import { GetCompanies, PutCompany, PutCompanyStatus, SetCompany, DeleteCompany } from "../../api/companiesAPI";
-import { GetCompanyPayments, SetCompanyPayment } from "../../api/companyPaymentsAPI";
+import { GetCompanies, PutCompany, PutCompanyStatus, SetCompany, DeleteCompany, } from "../../api/companiesAPI";
+import { GetCompanyPayments, SetCompanyPayment, } from "../../api/companyPaymentsAPI";
 
 import { CompanyRow } from "@/interfaces/company.interfaces";
 
@@ -55,7 +55,7 @@ const CompaniesPage = () => {
     ? companies.filter((c: CompanyRow) =>
       c.name.toLowerCase().includes(search.toLowerCase()) ||
       c.taxId.toLowerCase().includes(search.toLowerCase())
-    ) : [];
+    ) : []; 
 
   /* PAGINATOR COMPANIES */
   const [page, setPage] = useState<number>(1);
@@ -227,8 +227,8 @@ const CompaniesPage = () => {
 
   const fetchCompanyPayments = async (idC: number): Promise<void> => {
     try {
-      // const data: any[] = await GetCompanyPayments(idC);
-      // setPayments(data);
+      const data: any[] = await GetCompanyPayments(idC);
+      setPayments(data);
     } catch (err: any) {
       console.error(`Error al obtener los pagos de la empresa #${idC}: `, err);
     } finally {

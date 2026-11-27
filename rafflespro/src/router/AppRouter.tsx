@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { Location, Navigate, Route, Routes, useLocation } from "react-router-dom";
 
-import LandingPage from "../pages/public/LandignPage";
+import HomePage from "../pages/public/Home";
 
 import LoginPage from "../pages/admin/LoginPage";
 import CompanySelect from "../pages/admin/CompanySelect";
@@ -19,7 +19,6 @@ import NotFoundPage from "../components/404";
 
 import ProtectedRoute from "./ProtectedRouted";
 import AppShell from "./AppShell";
-import NotFoundRedirect from "./NotFoundRedirect";
 
 import { User } from "../store/slices/authSlice";
 import { useAppSelector } from "../store/hooks";
@@ -75,7 +74,7 @@ export default function AppRouter() {
   return (
     <Routes>
       {/* PUBLICS */}
-      <Route path="/" element={<LandingPage />} />
+      <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/first-login" element={<FirstLoginPage />} />
       <Route path="/404" element={<NotFoundPage />} />

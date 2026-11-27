@@ -65,13 +65,11 @@ export const CompanyCard = ({ c }: { c: any }) => {
   const goToCompany = (c: string): void => {
     const cNameFormatted: string = c.trim().replace(" ", "").toLowerCase();
 
-    let host: string = location.host.startsWith("rifaspro") 
+    let url: string = location.host.startsWith("rifaspro") 
       ? `${cNameFormatted}.${location.host}` 
       : `${cNameFormatted}.rifaspro.local`;
 
-    host += "/login";
-
-    window.open("http://" + host, "_blank")
+    window.open(`${location.protocol}//${url}`, "_blank")
   };
 
   return (
